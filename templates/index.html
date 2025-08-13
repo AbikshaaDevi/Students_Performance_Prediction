@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Student Performance Prediction</title>
+</head>
+<body style="font-family: Arial, sans-serif; display: flex; justify-content: center; padding: 40px;">
+    <div style="background-color: #7a81e4; padding: 30px 40px; border-radius: 10px; width: 360px;">
+        <h2 style="text-align: center;">Student Performance Prediction</h2>
+        <form method="POST">
+            {% for feature in features %}
+                <label for="{{ feature }}" style="display: block; margin-top: 12px;">
+                    {{ feature|capitalize }}:
+                </label>
+                <input
+                    type="number"
+                    step="any"
+                    id="{{ feature }}"
+                    name="{{ feature }}"
+                    required
+                    style="width: 100%; padding: 6px; margin-top: 4px;"
+                />
+            {% endfor %}
+            <button type="submit" style="margin-top: 20px; width: 100%; padding: 8px; font-size: 16px;">
+                Predict
+            </button>
+        </form>
+
+        {% if prediction %}
+            <div style="margin-top: 20px; text-align: center; font-weight: bold;">
+                Result: {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
